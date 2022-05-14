@@ -4,12 +4,13 @@ ID10T errors are errors thrown by Pyrition when provided functionality is used i
 # Why
 Sometimes it is easy to incorrectly use Pyrition's methods and hooks. Most of these are caught with your every day script errors, but those may make it harder to find the exact cause of the issue. In less common cases, lack of arguments may cause internals to silently fail producing strange and hard to debug results.
 
+# Error List
 ## Realm Codes
 | Realm | Meaning
-| ------------- | -------------
+| :---: | ---
 | C | Client-side only
 | S | Server-side only
-| |
+||
 | B | Shared and never/sometimes marked with a realm code
 | M | Shared and always marked with realm code
 
