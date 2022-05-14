@@ -1,0 +1,27 @@
+# What
+ID10T errors are errors thrown by Pyrition when provided functionality is used incorrectly. You will find a numerical code following `ID10T-` like `ID10T-6`. Some errors may have a decimal value like `ID10T-3.1` or with a realm code like `ID10T-2/S` or `ID10T-2/C` to indicate if the error is server or client side.
+
+# Why
+Sometimes it is easy to incorrectly use Pyrition's methods and hooks. Most of these are caught with your every day script errors, but those may make it harder to find the exact cause of the issue. In less common cases, lack of arguments may cause internals to silently fail producing strange and hard to debug results.
+
+## Realm Codes
+| Realm | Meaning
+| ------------- | -------------
+| C | Client-side only
+| S | Server-side only
+| |
+| B | Shared and never/sometimes marked with a realm code
+| M | Shared and always marked with realm code
+
+## Error Codes
+| Code | Realm | Messages
+| --- | :---: | ---
+| 1 | B | `<command> missing return value.` `<command> missing return value. Message: <message>`
+| 2 | M | `Attempt to read enumerated string using non-existant namespace <namespace>`
+| 3 | M | `Attempt to write enumerated string using non-existant namespace <namespace>`
+| 3.1 | S | `Attempt to write enumerated string using non-existant enumeration <text>`
+| 4/C | C | `Invalid language option <option>`
+| 4/S | S | `Cannot queue language module message for non-existant option <option>`
+| 5 | S | `Attempt to write a non-string <type> value.`
+| 6 | B | `Attempted to create non-existant sync model class <class>`
+| 7 | B | `Registered a <command> without an Arguments table. Auto-completion will not be generated. To silence this error, provide an empty Arguments table in your COMMAND table.`
