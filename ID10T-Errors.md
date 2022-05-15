@@ -26,3 +26,5 @@ Sometimes it is easy to incorrectly use Pyrition's methods and hooks. Most of th
 | 5 | S | `Attempt to write a non-string <type> value.`
 | 6 | B | `Attempted to create non-existant sync model class <class>`
 | 7 | B | `Registered a <command> without an Arguments table. Auto-completion will not be generated. To silence this error, provide an empty Arguments table in your COMMAND table.`
+| 8 | B | `Attempt to set a non-numerical <type> index in duplex.`
+| 9 | B | `Attempt to set a nil value in duplex. Use PYRITION:DuplexUnset instead.`
