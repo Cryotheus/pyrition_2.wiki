@@ -23,5 +23,8 @@ Table with some meta methods.
 ### Report
 Table where all values are true, or its sole purpose is to track presence.
 
+### Rich List
+♥ A list, but has non-numerical keys representing meta data. Commonly used for COMMAND's Arguments field and the language module's player lists.
+
 ### Sync Model
 Object used for synchronizing clients with server-sided information.
