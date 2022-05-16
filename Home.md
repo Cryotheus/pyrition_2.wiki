@@ -16,7 +16,7 @@ If a table's main purpose is to hold methods, the naming scheme is `UPPER_SNAKE_
 ### Prefixes
 All functions prefixed by Pyrition will automatically have a function generated for them without the prefix. This new function will do a `hook.Call` with PYRITION as the gamemode table. This makes it easy to add and remove `hook.Call` functionality to a function in Pyrition without mass replacing of code.  
 
-Any function or value prefixed with an `_` is internal. These functions may be useful in specific cases outside of the file the originate in. A great example is `_RecipientPairs` provided by `net/server.lua` which is identical to `ipairs` but can also take a `CRecipientFilter` or `Player` type.
+Any function or value prefixed with an `_` is not a method (meaning first parameter is not PYRITION) and has a good chance of being internal. These functions may be useful in specific cases outside of the file the originate in. A great example is `_RecipientPairs` provided by `net/server.lua` which is identical to `ipairs` but can also take a `CRecipientFilter` or `Player` type. The standard for creating these is to always call them as a local function, but to store them inside `PYRITION` so other files can cache and use them.
 
 ### _drint
 An internal function you may find useful in debugging is _drint. Cache it at the top of your code `local drint = PYRITION._drint` and it functions like a normal `print` with the exception being the first parameter is the required value of the `developer` convar for the messages to be visible. In release versions of Pyrition, these will be commented out entirely to save on performance.
