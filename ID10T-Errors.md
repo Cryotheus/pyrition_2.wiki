@@ -18,13 +18,13 @@ Sometimes it is easy to incorrectly use Pyrition's methods and hooks. Most of th
 | Code | Realm | Messages
 | --- | :---: | ---
 | 1 | B | `<command> missing return value.` `<command> missing return value. Message: <message>`
-| 2 | M | `Attempt to read enumerated string using non-existant namespace <namespace>`
-| 3 | M | `Attempt to write enumerated string using non-existant namespace <namespace>`
-| 3.1 | S | `Attempt to write enumerated string using non-existant enumeration <text>`
+| 2 | M | `Attempt to read enumerated string using non-existent namespace <namespace>`
+| 3 | M | `Attempt to write enumerated string using non-existent namespace <namespace>`
+| 3.1 | S | `Attempt to write enumerated string using non-existent enumeration <text>`
 | 4/C | C | `Invalid language option <option>`
-| 4/S | S | `Cannot queue language module message for non-existant option <option>`
+| 4/S | S | `Cannot queue language module message for non-existent option <option>`
 | 5 | S | `Attempt to write a non-string <type> value.`
-| 6 | B | `Attempted to create non-existant sync model class <class>`
+| 6 | B | `Attempted to create non-existent sync model class <class>`
 | 7 | B | `Registered a <command> without an Arguments table. Auto-completion will not be generated. To silence this error, provide an empty Arguments table in your COMMAND table.`
 | 8 | B | `Attempt to set a non-numerical <type> index in duplex.`
 | 9 | B | `Attempt to set a nil value in duplex. Use PYRITION._DuplexUnset instead.`
