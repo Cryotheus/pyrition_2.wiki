@@ -16,15 +16,15 @@ Most simple example that has formatting. The order of the tags does not matter. 
 | Tag name | `map` `time`
 
 ### Goto Command
-A simple example compared to most other command success responses. The `executor` tag has a kieve function applied to it that will fetch the `you` key value and use that in place of the original substitution text.  Basically, if the `executor` is `you`, use `You` instead of your name.  
-`pyrition.commands.goto.success=[:executor:you=You] teleported to [:target].`
+A simple example compared to most other command success responses. The `executor` and `target` tag have a kieve function applied to them that will fetch the `you` key value and use that in place of the original substitution text.  Basically, if the `executor` is `you`, use `You` instead of your name.  
+`pyrition.commands.goto.success=[:executor:you=You] teleported to [:target:you=you].`
 | Term | Examples using sample
 | --- | ---
 | Localization key | `pyrition.commands.goto.success`
-| Localization phrase/translation | `[:executor:you=You] teleported to [:target].`
-| Tag | `[:executor:you=You]` `[:target]`
+| Localization phrase/translation | `[:executor:you=You] teleported to [:target:you=you].`
+| Tag | `[:executor:you=You]` `[:target:you=you]`
 | Tag name | `executor` `target`
-| Tag key | `:you`
+| Tag key | `:you` `:you`
 | Tag key value | `:you=You`
 
 ### Send Command
