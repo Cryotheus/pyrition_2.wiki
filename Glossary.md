@@ -1,9 +1,8 @@
-# Glossary
-Discount edition.
+Discounted glossary.
 
 | Symbol | Meaning
 | :---: | ---
-| ♥ | Plays nicely with the count operator (`#`) and `ipairs`
+| ♥ | Table that plays nicely with the count operator (`#`) and `ipairs`
 
 ### Dictionary
 Table where all keys are strings, and all values are the same type.
@@ -13,6 +12,9 @@ Table where all keys are strings, and all values are the same type.
 
 ### Fooplex
 Duplex that may be missing some entry pairs entirely.
+
+### Kieve Function
+Function used by the Language module with the sole purpose of selecting the proper substitution when given context.
 
 ### List
 ♥ Sequential table, a table where all keys are numerical and there are no gaps.
