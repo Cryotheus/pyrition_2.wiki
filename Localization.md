@@ -7,7 +7,10 @@ To substitute tags in our localized phrases, multiple variants of the `LanguageF
 # Breakdowns with Samples
 ### Map Change
 Most simple example that has formatting. The order of the tags does not matter. You can even duplicate tags if you want to have the text substituted in multiple places.  
-`pyrition.map.change=The server's map is changing to [:map] in [:time] seconds!`
+
+EN: `pyrition.map.change=The server's map is changing to [:map] in [:time] seconds!`  
+
+CC: `pyrition.map.change=Wkh vhuyhu'v pds lv fkdqjlqj wr [:map] lq [:time] vhfrqgv!`
 | Term | Examples using sample
 | --- | ---
 | Localization key | `pyrition.map.change`
@@ -17,7 +20,10 @@ Most simple example that has formatting. The order of the tags does not matter. 
 
 ### Goto Command
 A simple example compared to most other command success responses. The `executor` and `target` tag have a kieve function applied to them that will fetch the `you` key value and use that in place of the original substitution text.  Basically, if the `executor` is `you`, use `You` instead of your name.  
-`pyrition.commands.goto.success=[:executor:you=You] teleported to [:target:you=you].`
+
+EN: `pyrition.commands.goto.success=[:executor:you=You] teleported to [:target:you=you].`  
+
+CC: `pyrition.commands.goto.success=[:executor:you=Brx] whohsruwhg wr [:target:you=brx].`
 | Term | Examples using sample
 | --- | ---
 | Localization key | `pyrition.commands.goto.success`
@@ -29,7 +35,10 @@ A simple example compared to most other command success responses. The `executor
 
 ### Send Command
 Multiple keys can have any amount of values. That means a key can have no values or even 80 values. Each value is seperated by `=` and each key value is seperated by `:`. The `target` and `targets` tag has a kieve function that makes use of the `you`, `self`, and `themself` key values. `you` works just like the previous example, `self` will be used instead of `you` if the `executor` tag's `you` key value is used. After all those checks, if `target`/`targets` and `executor` match, the `themself` key value will be used.  
-`pyrition.commands.send.success=[:executor:you=You] sent [:targets:you=you:self=yourself:themself=themself] to [:target:you=you:self=yourself:themself=themselves].`
+
+EN: `pyrition.commands.send.success=[:executor:you=You] sent [:targets:you=you:self=yourself:themself=themself] to [:target:you=you:self=yourself:themself=themselves].`  
+
+CC: `pyrition.commands.send.success=[:executor:you=Brx] vhqw [:targets:you=brx:self=brxuvhoi:themself=wkhpvhoi] to [:target:you=brx:self=brxuvhoi:themself=wkhpvhoyhv].`
 | Term | Examples using sample
 | --- | ---
 | Localization key | `pyrition.commands.send.success`
