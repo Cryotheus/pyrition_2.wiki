@@ -1,5 +1,5 @@
 For the sake of consistency, **localization** is the process of making your code compatible with other languages.  
-We're going to ignore others' definitions. Localized code can have translations made to substitute with the proper language. The Language module in Pyrition uses the existing localization system available in the Source engine, but has a powerful parser to correctly format variable text into localization phrases, **with context**.
+We're going to ignore others' definitions. Localized code can have translations made to substitute text with the proper language. The Language module in Pyrition uses the existing localization system available in the Source engine, but has a powerful parser to correctly format variable text into localization phrases, **with context**.
 
 # Formatting
 To substitute tags in our localized phrases, multiple variants of the `LanguageFormat` method are available. Based on the tag, the text substituted will behave differently. The color and even the text to substitute can change with kieve functions. A kieve function is a function that runs for specified tags when they have additional key values attached. The function will use the kieve functions for context in deciding the text used for substitution.
