@@ -5,7 +5,7 @@ Discounted glossary.
 | ♥ | Table that plays nicely with the count operator (`#`) and `ipairs`
 
 ### Dictionary
-Table where all keys are strings, and all values are the same type.
+Table where all keys are the same type, and all values are the same type. This does not have to be mutual between keys and values.
 
 ### Duplex
 ♥ Table where the non-numerical parts represent the key's numerical location.
