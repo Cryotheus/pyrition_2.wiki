@@ -67,4 +67,5 @@ Conform now or else.
 | `you` | Activates when the substituted text is the local player.
 
 # For Developers
-Plenty of good examples of registering kieve functions and tag colors are available in the Language module's [shared.lua](https://github.com/Cryotheus/pyrition_2/blob/main/lua/pyrition/language/shared.lua) file. Find usage of these functions in the `#post` section of the file, at the bottom.
+Plenty of good examples of registering kieve functions and tag colors are available in the Language module's [shared.lua](https://github.com/Cryotheus/pyrition_2/blob/main/lua/pyrition/language/shared.lua) file. Find usage of these functions in the `#post` section of the file, at the bottom.  
+Please note that the `phrases` tables can have values that are players.
