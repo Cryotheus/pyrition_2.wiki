@@ -52,8 +52,19 @@ CC: `pyrition.commands.send.success=[:executor:you=Brx] vhqw [:targets:you=brx:s
 Expect more to come. All keys are optional, but the kieve will not run if there are no keys specified inside the tag.
 | Tag Names | Keys
 | :---: | :---:
+| All tags | `elfix` `elpend`
 | `executor` | `you`
 | `target` `targets` | `self` `themself` `you`
+
+## Kieve Function Key Purposes
+Conform now or else.
+| Key | Purpose
+| :---: | ---
+| `elfix` | Short for "else prefix" and will prefix the substituted text if the no kieve functions modify the substituted text.
+| `elpend` | Short for "else append" and does the same as `elfix` but postfixes the substituted text instead.
+| `self` | Activates when both the `executor` tag and the parent tag are the local player. Priority over `themself` and `you`.
+| `themself` | Activates when both the `executor` tag and the parent tag are the same player. Priority over `you`.
+| `you` | Activates when the substituted text is the local player.
 
 # For Developers
 Plenty of good examples of registering kieve functions and tag colors are available in the Language module's [shared.lua](https://github.com/Cryotheus/pyrition_2/blob/main/lua/pyrition/language/shared.lua) file. Find usage of these functions in the `#post` section of the file, at the bottom.
