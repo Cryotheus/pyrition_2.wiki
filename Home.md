@@ -1,6 +1,9 @@
 # Pyrition Wiki
 About as complete as a slice of swiss cheese.
 
+## For Server Owners
+The console variable `sv_gmod_language` is available. This will adjust your server console's language the same way `gmod_language` does to a player.
+
 ## For Developers
 Everything in this this project is contained in the PYRITION table.  
 It's probably a good idea to check out the [Glossary](https://github.com/Cryotheus/pyrition_2/wiki/Glossary) too.
