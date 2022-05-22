@@ -5,7 +5,8 @@ About as complete as a slice of swiss cheese.
 The console variable `sv_gmod_language` is available. This will adjust your server console's language the same way `gmod_language` does to a player.
 
 ## For Developers
-Everything in this this project is contained in the PYRITION table.  
+Almost everything in this this project is contained in the PYRITION table. There are exceptions as some additions to improve the programming experience have been added. Most notably: `language` and `LocalPlayer` now exist on the server. The language used can be changed with `sv_gmod_language` and the `LocalPlayer` function returns the world entity.  
+
 It's probably a good idea to check out the [Glossary](https://github.com/Cryotheus/pyrition_2/wiki/Glossary) too.
 
 ### Extensions
