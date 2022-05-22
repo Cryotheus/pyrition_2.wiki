@@ -30,4 +30,4 @@ Sometimes it is easy to incorrectly use Pyrition's methods and hooks. Most of th
 | 9 | B | `Attempt to set a nil value in duplex. Use PYRITION._DuplexUnset instead.`
 | 10 | B | `Argument mismatch in registering command arguments.`
 | 11 | S | `Attempt to write a non-entity <type> value. Should be a player or the world entity.`
-| 12 | S | `Invalid command argument class <class> for sync.`
+| 12 | M | `Invalid command argument class <class> for sync.`
