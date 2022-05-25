@@ -2,8 +2,9 @@ Pyrition comes with native MySQL support using [MySQLOO](https://github.com/Fred
 
 # For Server Owners
 1. Set up a MySQL server. If you can't do that then go do something other than reading this.
-2. Install [MySQLOO](https://github.com/FredyH/MySQLOO)
-3. Set up the console variables  
+2. Create a database named `pyrition`.
+3. Install [MySQLOO](https://github.com/FredyH/MySQLOO)
+4. Set up the console variables  
 
 | Variable | Type | Default | To What
 | --- | :---: | --- | ---
@@ -12,8 +13,8 @@ Pyrition comes with native MySQL support using [MySQLOO](https://github.com/Fred
 | `pyrition_mysql_port` | `Integer` | `3306` | Host port, if you're not sure this is the only one that can stay as is.
 | `pyrition_mysql_username` | `String` | `pyrition_server` | Username of the account.
 
-4. Finally, set `pyrition_mysql_enabled` to `1` and await watch your console for error messages.
-5. If it's connected good job, now redo everything you had setup but with MySQL as there is currently no support for transferring SQLite -> MySQL
+5. Finally, set `pyrition_mysql_enabled` to `1` and await watch your console for error messages.
+6. If it's connected good job, now redo everything you had setup but with MySQL as there is currently no support for transferring SQLite -> MySQL
 
 # For Developers
 pyrmysql module function list.
