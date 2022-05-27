@@ -31,7 +31,8 @@ CC: `pyrition.commands.goto.success=[:executor:you=Brx] whohsruwhg wr [:target:y
 | Tag | `[:executor:you=You]` `[:target:you=you]`
 | Tag name | `executor` `target`
 | Tag key | `:you` `:you`
-| Tag key value | `:you=You`
+| Tag key value | `:you=You` `:you=you`
+| Tag value | `You` `you`
 
 ### Send Command
 Multiple keys can have any amount of values. That means a key can have no values or even 80 values. Each value is seperated by `=` and each key value is seperated by `:`. The `target` and `targets` tag has a kieve function that makes use of the `you`, `self`, and `themself` key values. `you` works just like the previous example, `self` will be used instead of `you` if the `executor` tag's `you` key value is used. After all those checks, if `target`/`targets` and `executor` match, the `themself` key value will be used.  
@@ -52,19 +53,22 @@ CC: `pyrition.commands.send.success=[:executor:you=Brx] vhqw [:targets:you=brx:s
 Expect more to come. All keys are optional, but the kieve will not run if there are no keys specified inside the tag.
 | Tag Names | Keys
 | :---: | :---:
-| All tags | `elfix` `elpend`
+| All tags | `append` `elfix` `elpend` `prefix`
 | `executor` | `you`
 | `target` `targets` | `self` `themself` `you`
 
 ## Kieve Function Key Purposes
-Conform now or else.
-| Key | Purpose
-| :---: | ---
-| `elfix` | Short for "else prefix" and will prefix the substituted text if the no kieve functions modify the substituted text.
-| `elpend` | Short for "else append" and does the same as `elfix` but postfixes the substituted text instead.
-| `self` | Activates when both the `executor` tag and the parent tag are the local player. Priority over `themself` and `you`.
-| `themself` | Activates when both the `executor` tag and the parent tag are the same player. Priority over `you`.
-| `you` | Activates when the substituted text is the local player.
+Conform now or else.  
+A `color` tag value can be command, console, default, everyone, misc, player, self, unknown, or an RGB seperated by `,`. Spaces are ignored in color tag values.
+| Key | Values | Purpose
+| :---: | :---: | :---
+| `append` | `postfix` `color` | Postfixes the substituted text if the kieve functions modify the substituted text.
+| `elfix` | `prefix` `color` | Short for "else prefix" and will prefix the substituted text if the no kieve functions modify the substituted text.
+| `elpend` | `postfix` `color` | Short for "else append" and does the same as `elfix` but postfixes the substituted text instead.
+| `prefix` | `prefix` `color` | Does the same as `append` but prefixes instead of postfixing.
+| `self` | `substitute` | Activates when both the `executor` tag and the parent tag are the local player. Priority over `themself` and `you`.
+| `themself` | `substitute` | Activates when both the `executor` tag and the parent tag are the same player. Priority over `you`.
+| `you` | `substitute` | Activates when the substituted text is the local player.
 
 # For Developers
 Plenty of good examples of registering kieve functions and tag colors are available in the Language module's [shared.lua](https://github.com/Cryotheus/pyrition_2/blob/main/lua/pyrition/language/shared.lua) file. Find usage of these functions in the `#post` section of the file, at the bottom.  
