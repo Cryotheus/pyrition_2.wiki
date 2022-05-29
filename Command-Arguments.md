@@ -1,4 +1,4 @@
-This is what can be specified for a `COMMAND`'s `Arguments` table. It's a rich list with the only meta field being `Required`. Set that to an integer of how many arguments are required to run the command. The numerical part of the table should be tables with a `Class` field set to one of the classes below, and any of the optional fields you like.
+This is what can be specified for a `COMMAND`'s `Arguments` table. It's a rich list with the only meta field being `Required`. Set that to an integer of how many arguments are required to run the command. The numerical part of the table should be tables with a `Class` field set to one of the classes below, and any of the optional fields you like. You can also just provide a string representing the table's `Class` field if you don't want any custom fields.
 | Class | Fields | Description
 | :---: | :---: | ---
 | Integer | `Default` `Maximum` `Minimum` `Signed` | 32 bit integer. Cannot be `inf` unlike Number, and can only be negative if `Signed` is true.
