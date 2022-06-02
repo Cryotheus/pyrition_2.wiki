@@ -32,3 +32,4 @@ Sometimes it is easy to incorrectly use Pyrition's methods and hooks. Most of th
 | 11 | S | `Attempt to write a non-entity <type> value. Should be a player or the world entity.`
 | 12 | M | `Invalid command argument class <class> for sync.`
 | 13 | S | `Either both network functions or no network functions are required.`
+| 14 | S | `ID10T: Bad argument #1 to 'recipient_pairs' (table, Player, or CRecipientFilter expected, got <type>)`
