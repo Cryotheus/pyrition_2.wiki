@@ -61,7 +61,7 @@ Expect more to come. All keys are optional, but the kieve will not run if there 
 | Tag Names | Keys
 | :---: | :---:
 | All tags | `append` `elfix` `elpend` `prefix`
-| `executor` | `you`
+| `executor` | `console` `you`
 | `target` `targets` | `self` `themself` `you`
 
 ## Kieve Function Key Purposes
@@ -70,6 +70,7 @@ A `color` tag value can be command, console, default, everyone, misc, player, se
 | Key | Values | Purpose
 | :---: | :---: | :---
 | `append` | `postfix` `color` | Postfixes the substituted text if the kieve functions modify the substituted text.
+| `console` | `substitute` | If the substituted text is the server, then use `substitute`.
 | `elfix` | `prefix` `color` | Short for "else prefix" and will prefix the substituted text if the no kieve functions modify the substituted text.
 | `elpend` | `postfix` `color` | Short for "else append" and does the same as `elfix` but postfixes the substituted text instead.
 | `prefix` | `prefix` `color` | Does the same as `append` but prefixes instead of postfixing.
