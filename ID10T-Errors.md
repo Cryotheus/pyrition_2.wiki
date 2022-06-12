@@ -34,4 +34,4 @@ Sometimes it is easy to incorrectly use Pyrition's methods and hooks. Most of th
 | 13 | S | `Either both network functions or no network functions are required.`
 | 14 | S | `Bad argument #1 to 'recipient_pairs' (true, table, Player, or CRecipientFilter expected, got <type>)`
 | 15 | B | `Attempt to call a write method after stream model has been marked complete.`
-| 16 | B | `Received stream with unregistered class <class>`
+| 16 | C | `Received stream with unregistered class <class>` The server side will just silently fail.
