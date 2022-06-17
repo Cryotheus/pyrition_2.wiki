@@ -14,6 +14,7 @@ Replacement for the NetSyncModel module. Provides easy registration and creation
 | NetRead | `Player:ply` | `bool:complete` | **INTERNAL** calls the `net` library read functions to build the `Data` field.
 | NetWrite | `number:length` | `bool:complete` `number:written` | **INTERNAL** calls the `net` library write functions and adjusts the `BytesSent` field, unless this call completes the writing.
 | Read | `Player:ply` | | Called when the stream's transmission is complete.
+| ReadAlign | | | Adjusts the reading pointer for reading a full byte, for `WriteEndBits` if written data needs to be a multiple of 8 bits. Internally, this increments the `Pointer` field and sets `PointerBit` to 0 if the `PointerBit` field is 0.
 | ReadAngle | | `Angle` | Reads 3 signed floats and returns an Angle object.
 | ReadBit | | `number:bit`
 | ReadBits | `number:bits` | `number` | Reads less than a byte worth of bits.
@@ -39,7 +40,7 @@ Replacement for the NetSyncModel module. Provides easy registration and creation
 | WriteCharacter | `string:character` | | Writes a single character.
 | WriteDouble | `number:float` | | Everything you know is a lie.
 | WriteEndBits | | | Writes all bits in the current byte to 0 if the any bits have been written.
-| WriteEnumeratedString | `string:namespace` `string:text` `Player\|table\|CRecipientFilter:recipients` | | Writes an enumerated string, using functionality provided by the Net module. `recipients` is not needed on CLIENT.
+| WriteEnumeratedString | `string:namespace` `string:text` `recipients` | | Writes an enumerated string, using functionality provided by the Net module. `recipients` is not needed on CLIENT, and can be a `Player`, `CRecipientFilter`, or list of players.
 | WriteFloat | `number:float` | | Writes a 32-bit signed float.
 | WriteInt | `number:integer` | | Writes a signed integer with the specified amount of bits. An extra bit is written to represent the integer's sign.
 | WriteLong | `number:integer` | | Writes a 33-bit signed integer.
