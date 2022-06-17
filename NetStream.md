@@ -1,15 +1,31 @@
-# NetStream Module
-Pyrition has a module for asynchronously transmitting data between the client and server.
-
-# PyritionStream Object
-Provides many methods to write data to a string. This includes methods like `WriteBit`, `WriteBool`, and `WriteUInt` which write less than a bit. With the exception of Floats, data is stored in big-endian and integer signs are their own bit (this may be changed in the future). This object's methods are similar to the built-in [File](https://wiki.facepunch.com/gmod/file_class) object.
+The module for asynchronously transmitting data between the client and server.
 
 # NetSreamModel Module
 Replacement for the NetSyncModel module. Provides easy registration and creation of PyritionStream objects. This module was made to replace the original NetSyncModel module which sported asynchronous read, write, and transmission. Although asynchronous read and write is more perfomant, it greatly increased code complexity and error lethality. 
 
-# PyritionStream Methods
+# PyritionStream Object
+Provides many methods to write data to a string. This includes methods like `WriteBit`, `WriteBool`, and `WriteUInt` which write less than a bit. With the exception of Floats, data is stored in big-endian and integer signs are their own bit (this may be changed in the future). This object's methods are similar to the built-in [File](https://wiki.facepunch.com/gmod/file_class) object.
+
+## Fields
+| Field | Type | Value | Description
+| :---: | --- | --- | :---
+| BitsWritten | number | `0` | How many bits have been written in the `Byte` field.
+| Byte | number | `0` | The incomplete byte used for writing bits.
+| BytesSent | number | | Used by `NetWrite` to send the stream's `Data` field in chunks.
+| Class | string | `none` | Used to identify what kind of stream this is.
+| Completed | bool | | Set by the `Complete` field for StreamModels. If this is true, no more data can be written.
+| EnumerateClass | bool | `true` | Should the name of the stream be enumerated?
+| IsPyritionStream | bool | `true` | Used to check if the object is a PyritionStream object.
+| NetSendFinished | bool | | Set to `true` when the `NetWrite` has written the given data.
+| Pointer | number | `1` | Current position at which we are reading from the `Data` field.
+| PointerBit | number | `0` | How many bits have been read of the current byte from the `Data` field.
+| Priority | number | `0` | Higher priority streams are sent first, and same priority streams are sent in parallel.
+| Sending | bool | `false` | `true` if the current data is being sent.
+| UID | number | | **INTERNAL** Unique number representing the stream. Set by `PYRITION:NetStreamSend` and `PYRITION:NetStreamIncoming`. Only has a value on the write's realm if the stream is being sent.
+
+## Methods
 | Method | Arguments | Returns | Description
-| :---: | --- | --- | :--------
+| :---: | --- | --- | :---
 | Dump | `bool:zeros` | | Calls `WriteEndBits` and dumps the `Data` field to disk. If you want to have the binary data written out as `1` and `0` characters, pass `true` to the arguments.
 | NetRead | `Player:ply` | `bool:complete` | **INTERNAL** calls the `net` library read functions to build the `Data` field.
 | NetWrite | `number:length` | `bool:complete` `number:written` | **INTERNAL** calls the `net` library write functions and adjusts the `BytesSent` field, unless this call completes the writing.
@@ -24,6 +40,11 @@ Replacement for the NetSyncModel module. Provides easy registration and creation
 | ReadDouble | | `number:float` | Everything you know is a lie.
 | ReadEnumeratedString | `string:namespace` `Player:ply` | `string` | Reads an enumerated string, using functionality provided by the Net module. `ply` is not needed on CLIENT.
 | ReadFloat | | `number` | Reads a 32-bit signed float.
+| ReadInt | | `number:integer` | Reads a signed integer with the specified amount of bits. An additional bit preceedes the numerical bits to represent the integer's sign.
+| ReadLong | | `number:integer` | Reads a 33-bit signed integer.
+| ReadPlayer | | `Entity:ply` | Reads a player entity with a bit count dependent on max players. Can return the world entity, which represents the console.
+| ReadShort | | `number:integer` | Reads a 17-bit signed integer.
+| ReadSignedByte | | `number:integer` | Calls `RealBool` to get the byte's sign, and `ReadByte` to read the numerical part.
 | ReadString | | `string` | Reads a string with a length header. This is 2 bytes + 1 byte per character.
 | ReadStringRaw | `number:length` | `string` | Reads the specified amount of characters and returns the constructed string.
 | ReadTerminatedString | | `string` | Reads a string that is terminated with a null character (0 byte). This is slightly faster and more space efficient than `ReadString` but cannot contain null characters.
@@ -39,11 +60,13 @@ Replacement for the NetSyncModel module. Provides easy registration and creation
 | WriteByte | `number:byte` | | Writes an unsigned byte.
 | WriteCharacter | `string:character` | | Writes a single character.
 | WriteDouble | `number:float` | | Everything you know is a lie.
-| WriteEndBits | | | Writes all bits in the current byte to 0 if the any bits have been written.
-| WriteEnumeratedString | `string:namespace` `string:text` `recipients` | | Writes an enumerated string, using functionality provided by the Net module. `recipients` is not needed on CLIENT, and can be a `Player`, `CRecipientFilter`, or list of players.
+| WriteEndBits | `bool` | | Writes all bits in the current byte to 0 if the any bits have been written. Returns true if the `Data` field has changed.
+| WriteEnumeratedString | `string:namespace` `string:text` `recipients` | | Writes an enumerated string, using functionality provided by the Net module. `recipients` is not needed on CLIENT, and can be a `Player`, [`CRecipientFilter`](https://wiki.facepunch.com/gmod/CRecipientFilter), or list of players.
 | WriteFloat | `number:float` | | Writes a 32-bit signed float.
+| WriteFooter | `bool` | | Called when we are about to complete the sending of data. Keep data written in here small. Return `true` if the stream's `Data` field changed, this will tell the `NetWrite` method to recalculate the segment for transmission. By default, 
 | WriteInt | `number:integer` | | Writes a signed integer with the specified amount of bits. An extra bit is written to represent the integer's sign.
 | WriteLong | `number:integer` | | Writes a 33-bit signed integer.
+| WritePlayer | `Entity:ply` | | Writes a player entity with a bit count dependent on max players. Use [`game.GetWorld()`](https://wiki.facepunch.com/gmod/game.GetWorld) as the player if you want to represent the console.
 | WriteShort | `number:integer` | | Writes a 17-bit signed integer.
 | WriteSignedByte | `byte` | | Calls `WriteBool` to represent the byte's sign, and `WriteByte` to write the numerical part.
 | WriteString | `string` | | Writes a string with a 16-bit header representing the length.
