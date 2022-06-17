@@ -22,7 +22,7 @@ Replacement for the NetSyncModel module. Provides easy registration and creation
 | ReadByte | | `number:byte` | Reads one unsigned byte.
 | ReadCharacter | | `string:character` | Calls `ReadByte` and returns the associated character.
 | ReadDouble | | `number:float` | Everything you know is a lie.
-| ReadEnumeratedString | `string:namespace` `string:text` `Player:ply` | `string` | Reads an enumerated string, using functionality provided by the Net module. `ply` is not needed on CLIENT.
+| ReadEnumeratedString | `string:namespace` `Player:ply` | `string` | Reads an enumerated string, using functionality provided by the Net module. `ply` is not needed on CLIENT.
 | ReadFloat | | `number` | Reads a 32-bit signed float.
 | ReadString | | `string` | Reads a string with a length header. This is 2 bytes + 1 byte per character.
 | ReadStringRaw | `number:length` | `string` | Reads the specified amount of characters and returns the constructed string.
