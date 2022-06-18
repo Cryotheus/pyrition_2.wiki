@@ -14,14 +14,20 @@ Provides many methods to write data to a string. This includes methods like `Wri
 | BytesSent | number | | Used by `NetWrite` to send the stream's `Data` field in chunks.
 | Class | string | `none` | Used to identify what kind of stream this is.
 | Completed | bool | | Set by the `Complete` field for StreamModels. If this is true, no more data can be written.
+| Data | string | ` ` | All full bytes of data that has been written.
 | EnumerateClass | bool | `true` | Should the name of the stream be enumerated?
 | IsPyritionStream | bool | `true` | Used to check if the object is a PyritionStream object.
+| ModelName | string | 
+| Name | string | * | Unique identifier. Made using [`SysTime`](https://wiki.facepunch.com/gmod/Global.SysTime)
 | NetSendFinished | bool | | Set to `true` when the `NetWrite` has written the given data.
+| Player | Player | | The player used in `PYRITION:NetStreamCreate`
 | Pointer | number | `1` | Current position at which we are reading from the `Data` field.
 | PointerBit | number | `0` | How many bits have been read of the current byte from the `Data` field.
 | Priority | number | `0` | Higher priority streams are sent first, and same priority streams are sent in parallel.
 | Sending | bool | `false` | `true` if the current data is being sent.
 | UID | number | | **INTERNAL** Unique number representing the stream. Set by `PYRITION:NetStreamSend` and `PYRITION:NetStreamIncoming`. Only has a value on the write's realm if the stream is being sent.
+
+\* Not a nil value
 
 ## Methods
 | Method | Arguments | Returns | Description
@@ -52,8 +58,9 @@ Provides many methods to write data to a string. This includes methods like `Wri
 | ReadULong | | `number:integer` | Reads a 32-bit unsigned integer.
 | ReadUShort | | `number:integer` | Reads a 16-bit unsigned integer.
 | ReadVector | | `Vector` | Reads 3 signed floats and returns a Vector object.
-| Send | | | Calls `PYRITION:NetStreamSend`.
+| Send | | | Calls `PYRITION:NetStreamSend`. Data can still be written while it is being sent. Use `WriteFooter` to properly conclude written data.
 | SendFinished | | | For override. Called by `NetWrite` when all data has been written with the `net` library.
+| Size | | `number:bits` | Returns the the size of the `Data` field in bits.
 | WriteAngle | `Angle` | | Writes an Angle object using 3 floats.
 | WriteBit | `number:digit` | | Writes a single bit. Must be 1 or 0.
 | WriteBool | `bool` | | Calls `WriteBit` but uses a bool instead.
@@ -63,7 +70,7 @@ Provides many methods to write data to a string. This includes methods like `Wri
 | WriteEndBits | `bool` | | Writes all bits in the current byte to 0 if the any bits have been written. Returns true if the `Data` field has changed.
 | WriteEnumeratedString | `string:namespace` `string:text` `recipients` | | Writes an enumerated string, using functionality provided by the Net module. `recipients` is not needed on CLIENT, and can be a `Player`, [`CRecipientFilter`](https://wiki.facepunch.com/gmod/CRecipientFilter), or list of players.
 | WriteFloat | `number:float` | | Writes a 32-bit signed float.
-| WriteFooter | `bool` | | Called when we are about to complete the sending of data. Keep data written in here small. Return `true` if the stream's `Data` field changed, this will tell the `NetWrite` method to recalculate the segment for transmission. By default, 
+| WriteFooter | `bool` | | Called when we are about to complete the sending of data. Keep data written in here small. Return `true` if the stream's `Data` field changed, this will tell the `NetWrite` method to recalculate the segment for transmission. By default, this calls `WriteEndBits` and always should 
 | WriteInt | `number:integer` | | Writes a signed integer with the specified amount of bits. An extra bit is written to represent the integer's sign.
 | WriteLong | `number:integer` | | Writes a 33-bit signed integer.
 | WritePlayer | `Entity:ply` | | Writes a player entity with a bit count dependent on max players. Use [`game.GetWorld()`](https://wiki.facepunch.com/gmod/game.GetWorld) as the player if you want to represent the console.
