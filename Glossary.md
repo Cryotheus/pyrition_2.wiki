@@ -5,7 +5,7 @@ Discounted glossary.
 | ♥ | Table that plays nicely with the count operator (`#`) and `ipairs`
 
 ### Dictionary
-Table where all keys are the same type, and all values are the same type. This does not have to be mutual between keys and values.
+Table where all keys are the same type, and all values are the same type. This does not have to be mutual between keys and values. These are usually, static, pre-baked, and huge.
 
 ### Duplex
 ♥ Table where the non-numerical parts represent the key's numerical location.
