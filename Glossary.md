@@ -29,4 +29,4 @@ Table where all values are true, or its sole purpose is to track presence.
 A list, but has non-numerical keys representing meta data. Commonly used for COMMAND's Arguments field and the language module's player lists.
 
 ### Stream Model
-PyritionStream object that has additional methods and is used for syncing data to clients and vice versa.
+PyritionStream object that has additional methods and is used for syncing data to clients and vice versa. Learn more [here](https://github.com/Cryotheus/pyrition_2/wiki/NetStream).
