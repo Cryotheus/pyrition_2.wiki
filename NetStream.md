@@ -50,6 +50,7 @@ Provides many methods to write data to a string. This includes methods like `Wri
 | ReadFloat | | `number` | Reads a 32-bit signed float.
 | ReadInt | | `number:integer` | Reads a signed integer with the specified amount of bits. An additional bit preceedes the numerical bits to represent the integer's sign.
 | ReadLong | | `number:integer` | Reads a 33-bit signed integer.
+| ReadMaybe | `string:key` `vararg` | `vararg` | Calls `ReadBool` and if true, calls and returns the method of the specified key.
 | ReadPlayer | | `Entity:ply` | Reads a player entity with a bit count dependent on max players. Can return the world entity, which represents the console.
 | ReadShort | | `number:integer` | Reads a 17-bit signed integer.
 | ReadSignedByte | | `number:integer` | Calls `RealBool` to get the byte's sign, and `ReadByte` to read the numerical part.
@@ -75,6 +76,7 @@ Provides many methods to write data to a string. This includes methods like `Wri
 | WriteFooter | `bool` | | Called when we are about to complete the sending of data. Keep data written in here small. Return `true` if the stream's `Data` field changed, this will tell the `NetWrite` method to recalculate the segment for transmission. By default, this calls `WriteEndBits` and almost always should.
 | WriteInt | `number:integer` | | Writes a signed integer with the specified amount of bits. An extra bit is written to represent the integer's sign.
 | WriteLong | `number:integer` | | Writes a 33-bit signed integer.
+| WriteMaybe | `string:key` `any:value` `vararg` | `vararg` | Calls `WriteBool` with `true` if `value` is not `nil` and the method of the specified `key` with `vararg`. If the `value` is `nil`, `WriteBool` is called with `false` and the method is not called.
 | WritePlayer | `Entity:ply` | | Writes a player entity with a bit count dependent on max players. Use [`game.GetWorld()`](https://wiki.facepunch.com/gmod/game.GetWorld) as the player if you want to represent the console.
 | WriteShort | `number:integer` | | Writes a 17-bit signed integer.
 | WriteSignedByte | `byte` | | Calls `WriteBool` to represent the byte's sign, and `WriteByte` to write the numerical part.
