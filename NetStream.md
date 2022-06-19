@@ -32,19 +32,20 @@ Provides many methods to write data to a string. This includes methods like `Wri
 ## Methods
 | Method | Arguments | Returns | Description
 | :---: | --- | --- | :---
+| Call | `vararg` | `vararg` | Called by the `__call` metamethod, thus `stream(first_argument, second)` is the same as `stream:Call(first_argument, second)`. Used by stream models to call the `Write` method with the `Player` field as the first argument of the method (`self` is the same).
 | Dump | `bool:zeros` | | Calls `WriteEndBits` and dumps the `Data` field to disk. If you want to have the binary data written out as `1` and `0` characters, pass `true` to the arguments.
 | NetRead | `Player:ply` | `bool:complete` | **INTERNAL** calls the `net` library read functions to build the `Data` field.
 | NetWrite | `number:length` | `bool:complete` `number:written` | **INTERNAL** calls the `net` library write functions and adjusts the `BytesSent` field, unless this call completes the writing.
 | Read | `Player:ply` | | Called when the stream's transmission is complete.
 | ReadAlign | | | Adjusts the reading pointer for reading a full byte, for `WriteEndBits` if written data needs to be a multiple of 8 bits. Internally, this increments the `Pointer` field and sets `PointerBit` to 0 if the `PointerBit` field is 0.
 | ReadAngle | | `Angle` | Reads 3 signed floats and returns an Angle object.
-| ReadBit | | `number:bit`
+| ReadBit | | `number:bit` | Reads a single bit, returning 1 or 0.
 | ReadBits | `number:bits` | `number` | Reads less than a byte worth of bits.
 | ReadBool | | `bool` | Reads a single bit and returns `true` if the bit is 1
 | ReadByte | | `number:byte` | Reads one unsigned byte.
 | ReadCharacter | | `string:character` | Calls `ReadByte` and returns the associated character.
 | ReadDouble | | `number:float` | Alias of `ReadFloat`. Everything you know is a lie.
-| ReadEndBits | | | Alias of `ReadAlign `.
+| ReadEndBits | | | Alias of `ReadAlign`.
 | ReadEnumeratedString | `string:namespace` `Player:ply` | `string` | Reads an enumerated string, using functionality provided by the Net module. `ply` is not needed on CLIENT.
 | ReadFloat | | `number` | Reads a 32-bit signed float.
 | ReadInt | | `number:integer` | Reads a signed integer with the specified amount of bits. An additional bit preceedes the numerical bits to represent the integer's sign.
@@ -84,3 +85,15 @@ Provides many methods to write data to a string. This includes methods like `Wri
 | WriteULong | `number:integer` | | Writes a 32-bit unsigned integer.
 | WriteUShort | `number:integer` | | Writes a 16-bit unsigned integer.
 | WriteVector | `Vector` | | Writes a Vector object using 3 floats.
+
+## Stream Model Methods
+Additional methods provided if the stream object is a stream model.
+| Method | Arguments | Returns | Description
+| :---: | --- | --- | :---
+| Call | `vararg` | `vararg` | Calls the `Write` method with the `Player` field as the first argument of the method (`self` is the same).
+| Complete | | | Calls `WriteFooter` and replaces all methods starting with `Write` with `PreventWrite`. If the model is not being sent, `Send` will also be called.
+| Initialize | | | Called when the stream model is created.
+| InitialSync | `Player:ply` `bool:emulated` | `bool:send` | If `true` is returned, the `Call`
+| PreventWrite | | | Causes a `ID10T-15` error.
+| Read | `Player:ply` | | Override me! This is called when it's time to read the data.
+| Write | `Player:ply` `vararg` | | Called if `InitialSync` returned `true`. This is what you should normally be overriding in your stream model, especially if you are using `InitialSync`. This will get called if you call the stream model like you would a function. All parameters will be passed, including `self` and additionally the `Player` field will be provided as the first argument.
