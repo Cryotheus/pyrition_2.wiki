@@ -28,5 +28,5 @@ Table where all values are true, or its sole purpose is to track presence.
 ### Rich List
 ♥ A list, but has non-numerical keys representing meta data. Commonly used for COMMAND's Arguments field and the language module's player lists.
 
-### Sync Model
-Object used for synchronizing clients with server-sided information.
+### Stream Model
+PyritionStream object that has additional methods and is used for syncing data to clients and vice versa.
