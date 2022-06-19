@@ -17,6 +17,15 @@ Naming scheme for keys in the table is your path in `CamelCase` followed by a na
 
 If a table's main purpose is to hold methods, the naming scheme is `SCREAMING_SNAKE_CASE`. You will see this with commands (`COMMAND`), [stream models](https://github.com/Cryotheus/pyrition_2/wiki/NetStream#netsreammodel-module) (`MODEL`), and more.
 
+For comments, whitespace is placed before the comment and no white space is placed after the `--`. Multi-line comments for debug may end with `--]]` to make toggling of the encapsulated portion easy.  
+Some comments may have start with `WORD: `. These comments are the way I highlight code on my to-do list.
+| Word | Due when?
+| :---: | ---
+| `TODO` | Before push
+| `WAIT` | Immediately after module is written
+| `RELEASE` | Before release
+| `POST` | After release
+
 ### Prefixes
 All functions prefixed by Pyrition will automatically have a function generated for them without the prefix. This new function will do a `hook.Call` with PYRITION as the gamemode table. This makes it easy to add and remove `hook.Call` functionality to a function in Pyrition without mass replacing of code.  
 
