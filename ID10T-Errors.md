@@ -41,3 +41,4 @@ Sometimes it is easy to incorrectly use Pyrition's methods and hooks. Most of th
 | 18.1 | B | `Attempt to convert stream model with non-existant class <class>`
 | 18.2 | B | `Attempt to create stream model with non-existant class <class>`
 | 19 | B | `Object <PyritionCommandArgument object> is missing Filter method.`
+| 20 | S | `Illegal stream send queue key of type <type> Stream will be dropped. Make sure you're not mixing the client and server realms.`
