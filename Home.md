@@ -15,7 +15,7 @@ This project uses my flagship loader, [Preconfigured Loader](https://github.com/
 ### Naming Scheme
 Naming scheme for keys in the table is your path in `CamelCase` followed by a name describing what the value is (don't just put a single letter or some short acronym). There are exclusions if the file name is common or a realm. For example, a table containing a player's history of teleporation would be named `PlayerTeleportHistory` as the path is `player/teleport/server.lua` and `server` is a realm.  
 
-If a table's main purpose is to hold methods, the naming scheme is `UPPER_SNAKE_CASE`. You will see this with commands (`COMMAND`), [sync models](https://github.com/Cryotheus/pyrition_2/wiki/Glossary#sync-model) (`MODEL`), and more.
+If a table's main purpose is to hold methods, the naming scheme is `SCREAMING_SNAKE_CASE`. You will see this with commands (`COMMAND`), [stream models](https://github.com/Cryotheus/pyrition_2/wiki/NetStream#netsreammodel-module) (`MODEL`), and more.
 
 ### Prefixes
 All functions prefixed by Pyrition will automatically have a function generated for them without the prefix. This new function will do a `hook.Call` with PYRITION as the gamemode table. This makes it easy to add and remove `hook.Call` functionality to a function in Pyrition without mass replacing of code.  
