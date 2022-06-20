@@ -18,7 +18,6 @@ Provides many methods to write data to a string. This includes methods like `Wri
 | Data | string | ` ` | All full bytes of data that has been written.
 | EnumerateClass | bool | `true` | Should the name of the stream be enumerated?
 | IsPyritionStream | bool | `true` | Used to check if the object is a PyritionStream object.
-| ModelName | string | 
 | Name | string | * | Unique identifier. Made using [`SysTime`](https://wiki.facepunch.com/gmod/Global.SysTime)
 | NetSendFinished | bool | | Set to `true` when the `NetWrite` has written the given data.
 | Player | Player | | The player used in `PYRITION:NetStreamCreate`
