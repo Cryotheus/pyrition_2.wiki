@@ -13,7 +13,8 @@ Provides many methods to write data to a string. This includes methods like `Wri
 | Byte | number | `0` | The incomplete byte used for writing bits.
 | BytesSent | number | | Used by `NetWrite` to send the stream's `Data` field in chunks.
 | Class | string | `none` | Used to identify what kind of stream this is.
-| Completed | bool | | Set by the `Complete` field for StreamModels. If this is true, no more data can be written.
+| Completed | bool | | Set by the `Complete` field for stream models. If this is true, no more data can be written.
+| CopyOptimization | bool | | For stream models on the SERVER realm: if `true`, when this class of model is being created from a `NetStreamModelQueue`, only one model will have its `Write` method called and all others will then receive a copy of the `Data` field. If you plan to use `NetStreamModelQueue`, it is highly recommended to write your models so they can use this optimization, meaning you can't depend on the `ply` argument provided by the `Write` method.
 | Data | string | ` ` | All full bytes of data that has been written.
 | EnumerateClass | bool | `true` | Should the name of the stream be enumerated?
 | IsPyritionStream | bool | `true` | Used to check if the object is a PyritionStream object.
@@ -34,7 +35,7 @@ Provides many methods to write data to a string. This includes methods like `Wri
 | :---: | --- | --- | :---
 | Call | `vararg` | `vararg` | Called by the `__call` metamethod, thus `stream(first_argument, second)` is the same as `stream:Call(first_argument, second)`. Used by stream models to call the `Write` method with the `Player` field as the first argument of the method (`self` is the same).
 | Dump | `bool:zeros` | | Calls `WriteEndBits` and dumps the `Data` field to disk. If you want to have the binary data written out as `1` and `0` characters, pass `true` to the arguments.
-| NetRead | `Player:ply` | `bool:complete` | **INTERNAL** calls the `net` library read functions to build the `Data` field.
+| NetRead | | `bool:complete` | **INTERNAL** calls the `net` library read functions to build the `Data` field.
 | NetWrite | `number:length` | `bool:complete` `number:written` | **INTERNAL** calls the `net` library write functions and adjusts the `BytesSent` field, unless this call completes the writing.
 | Read | `Player:ply` | | Called when the stream's transmission is complete.
 | ReadAlign | | | Adjusts the reading pointer for reading a full byte, for `WriteEndBits` if written data needs to be a multiple of 8 bits. Internally, this increments the `Pointer` field and sets `PointerBit` to 0 if the `PointerBit` field is 0.
