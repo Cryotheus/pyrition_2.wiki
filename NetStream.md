@@ -33,6 +33,7 @@ Provides many methods to write data to a string. This includes methods like `Wri
 | Method | Arguments | Returns | Description
 | :---: | --- | --- | :---
 | Call | `vararg` | `vararg` | Called by the `__call` metamethod, thus `stream(first_argument, second)` is the same as `stream:Call(first_argument, second)`. Used by stream models to call the `Write` method with the `Player` field as the first argument of the method (`self` is the same).
+| Distance | | `number:bits` | How far into the `Data` field we have read, in bits.
 | Dump | `bool:zeros` | | Calls `WriteEndBits` and dumps the `Data` field to disk. If you want to have the binary data written out as `1` and `0` characters, pass `true` to the arguments.
 | NetRead | | `bool:complete` | **INTERNAL** calls the `net` library read functions to build the `Data` field.
 | NetWrite | `number:length` | `bool:complete` `number:written` | **INTERNAL** calls the `net` library write functions and adjusts the `BytesSent` field, unless this call completes the writing.
