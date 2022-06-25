@@ -4,7 +4,9 @@ In production releases, these errors should only appear if an extension made for
 ID10T errors are errors thrown by Pyrition when provided functionality is used incorrectly. You will find a numerical code following `ID10T-` like `ID10T-6`. Some errors may have a decimal value like `ID10T-3.1` or with a realm code like `ID10T-2/S` or `ID10T-2/C` to indicate if the error is server or client side.  
 
 # Why
-Sometimes it's easy to incorrectly use Pyrition's methods and hooks. Most of these are caught with your every day script errors, but those may make it harder to find the exact cause of the issue. In less common cases, lack of arguments may cause internals to silently fail producing strange and hard to debug results.
+Sometimes it's easy to incorrectly use Pyrition's methods and hooks. Most of these are caught with your every day script errors, but those may make it harder to find the exact cause of the issue. In less common cases, lack of arguments may cause internals to silently fail producing strange and hard to debug results.  
+
+Most network errors are silenced on the SERVER realm as hackers could purposely cause them and flood the console.
 
 # Error List
 ### Realm Codes
