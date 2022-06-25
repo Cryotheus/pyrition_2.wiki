@@ -44,3 +44,4 @@ Sometimes it's easy to incorrectly use Pyrition's methods and hooks. Most of the
 | 18.2 | B | `Attempt to create stream model with non-existant class <class>`
 | 19 | B | `Object <PyritionCommandArgument object> is missing Filter method.`
 | 20 | S | `Illegal stream send queue key of type <type> Stream will be dropped. Make sure you're not mixing the client and server realms.`
+| 21 | C | `Discarding all queued commands! Invalid command read with parents <parents>`
