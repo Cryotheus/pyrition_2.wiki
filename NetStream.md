@@ -50,6 +50,7 @@ Provides many methods to write data to a string. This includes methods like `Wri
 | ReadEnumeratedString | `string:namespace` `Player:ply` | `string` | Reads an enumerated string, using functionality provided by the Net module. `ply` is not needed on CLIENT.
 | ReadFloat | | `number` | Reads a 32-bit signed float.
 | ReadInt | | `number:integer` | Reads a signed integer with the specified amount of bits. An additional bit preceedes the numerical bits to represent the integer's sign.
+| ReadList | `number:bits` `function:method` `vararg` | `table:list` | Returns a list of the method's return. The `bits` argument is how many bits the list's maximum length is, 0 is reserved for marking empty lists.
 | ReadLong | | `number:integer` | Reads a 33-bit signed integer.
 | ReadMaybe | `string:key` `vararg` | `vararg` | Calls `ReadBool` and if true, calls and returns the method of the specified key.
 | ReadPlayer | | `Entity:ply` | Reads a player entity with a bit count dependent on max players. Can return the world entity, which represents the console.
@@ -57,6 +58,7 @@ Provides many methods to write data to a string. This includes methods like `Wri
 | ReadSignedByte | | `number:integer` | Calls `RealBool` to get the byte's sign, and `ReadByte` to read the numerical part.
 | ReadString | | `string` | Reads a string with a length header. This is 2 bytes + 1 byte per character.
 | ReadStringRaw | `number:length` | `string` | Reads the specified amount of characters and returns the constructed string.
+| ReadTerminatedList | `table:list` `function:method` `vararg` | `table:list` | Same as `ReadList` but reading is continued and terminated using bools. Use `ReadList` instead if possible.
 | ReadTerminatedString | | `string` | Reads a string that is terminated with a null character (0 byte). This is slightly faster and more space efficient than `ReadString` but cannot contain null characters.
 | ReadUInt | `number:bits` | `number:integer` | Reads an unsigned integer with the specified amount of bits.
 | ReadULong | | `number:integer` | Reads a 32-bit unsigned integer.
@@ -77,12 +79,14 @@ Provides many methods to write data to a string. This includes methods like `Wri
 | WriteFooter | `bool` | | Called when we are about to complete the sending of data. Keep data written in here small. Return `true` if the stream's `Data` field changed, this will tell the `NetWrite` method to recalculate the segment for transmission. By default, this calls `WriteEndBits` and almost always should.
 | WriteInt | `number:integer` | | Writes a signed integer with the specified amount of bits. An extra bit is written to represent the integer's sign.
 | WriteLong | `number:integer` | | Writes a 33-bit signed integer.
+| WriteList | `table:list` `number:bits` `function:method` `vararg` | | Calls the `method` function with the stream as the first parameter and `vararg` as the remaining parameters for every item in the list. The `bits` argument should be the maximum length of the list, 0 is reserved for marking an empty list.
 | WriteMaybe | `string:key` `any:value` `vararg` | `vararg` | Calls `WriteBool` with `true` if `value` is not `nil` and the method of the specified `key` with `vararg`. If the `value` is `nil`, `WriteBool` is called with `false` and the method is not called. Don't use this if the data you are writing is a single bit, like `WriteBool` or `WriteBit`.
 | WritePlayer | `Entity:ply` | | Writes a player entity with a bit count dependent on max players. Use [`game.GetWorld()`](https://wiki.facepunch.com/gmod/game.GetWorld) as the player if you want to represent the console.
 | WriteShort | `number:integer` | | Writes a 17-bit signed integer.
 | WriteSignedByte | `byte` | | Calls `WriteBool` to represent the byte's sign, and `WriteByte` to write the numerical part.
 | WriteString | `string` | | Writes a string with a 16-bit header representing the length.
 | WriteStringRaw | `string` | | Writes each character in the string.
+| WriteTerminatedList | `table:list` `function:method` `vararg` | | Same as `WriteList` but uses bools to indicate if another entry follows. Use `WriteList` instead if possible.
 | WriteTerminatedString | `string` | | Writes a string and a null character at the end.
 | WriteUInt | `number:integer` `number:bits` | | Writes an unsigned integer with the specified amount of bits.
 | WriteULong | `number:integer` | | Writes a 32-bit unsigned integer.
