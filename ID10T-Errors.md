@@ -47,3 +47,4 @@ Most network errors are silenced on the SERVER realm as hackers could purposely 
 | 19 | B | `Object <PyritionCommandArgument object> is missing Filter method.`
 | 20 | S | `Illegal stream send queue key of type <type> Stream will be dropped. Make sure you're not mixing the client and server realms.`
 | 21 | C | `Discarding all queued commands! Invalid command read with parents <parents>`
+| 22 | S | `Blocking attempt to start an empty SQL transaction.`
