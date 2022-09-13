@@ -17,6 +17,7 @@ Provides many methods to write data to a string. This includes methods like `Wri
 | CopyOptimization | bool | | For stream models on the SERVER realm: if `true`, when this class of model is being created from a `NetStreamModelQueue`, only one model will have its `Write` method called and all others will then receive a copy of the `Data` field. If you plan to use `NetStreamModelQueue`, it is highly recommended to write your models so they can use this optimization, meaning you can't depend on the `ply` argument provided by the `Write` method.
 | Data | string | ` ` | All full bytes of data that has been written.
 | EnumerateClass | bool | `true` | Should the name of the stream be enumerated?
+| IsInitialSync | bool | | `true` after this stream model returned true in its `InitialSync` method, use this from inside the `Write` method to customize the written data for an initial sync.
 | IsPyritionStream | bool | `true` | Used to check if the object is a PyritionStream object.
 | Name | string | * | Unique identifier. Made using [`SysTime`](https://wiki.facepunch.com/gmod/Global.SysTime)
 | NetSendFinished | bool | | Set to `true` when the `NetWrite` has written the given data.
@@ -101,6 +102,6 @@ Additional methods provided if the stream object is a stream model.
 | Complete | | | Calls `WriteFooter` and replaces all methods starting with `Write` with `PreventWrite`. If the model is not being sent, `Send` will also be called.
 | Initialize | | | Called when the stream model is created.
 | InitialSync | `Player:ply` `bool:emulated` | `bool:send` | If `true` is returned, the `Call`
-| PreventWrite | | | Causes a `ID10T-15` error.
+| PreventWrite | | | Causes an `ID10T-15` error.
 | Read | `Player:ply` | | Override me! This is called when it's time to read the data.
 | Write | `Player:ply` `vararg` | | Called if `InitialSync` returned `true`. This is what you should normally be overriding in your stream model, especially if you are using `InitialSync`. This will get called if you call the stream model like you would a function. All parameters will be passed, including `self` and additionally the `Player` field will be provided as the first argument.
