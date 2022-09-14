@@ -14,7 +14,7 @@ Provides many methods to write data to a string. This includes methods like `Wri
 | BytesSent | number | | Used by `NetWrite` to send the stream's `Data` field in chunks.
 | Class | string | `none` | Used to identify what kind of stream this is.
 | Completed | bool | | Set by the `Complete` field for stream models. If this is true, no more data can be written.
-| CopyOptimization | bool | | For stream models on the SERVER realm: if `true`, when this class of model is being created from a `NetStreamModelQueue`, only one model will have its `Write` method called and all others will then receive a copy of the `Data` field. If you plan to use `NetStreamModelQueue`, it is highly recommended to write your models so they can use this optimization, meaning you can't depend on the `ply` argument provided by the `Write` method.
+| CopyOptimization | bool | | Only used for stream models sent from the SERVER realm: if `true`, when this class of model is being created from a `NetStreamModelQueue`, only one model will have its `Write` method called and all others will then receive a copy of the `Data` field. If you plan to use `NetStreamModelQueue`, it is highly recommended to write your models so they can use this optimization. To do so, the data sent to a group of players should be the same for all players. This is what you should use if you have data on the server that you want cached on all clients.
 | Data | string | ` ` | All full bytes of data that has been written.
 | EnumerateClass | bool | `true` | Should the name of the stream be enumerated?
 | IsInitialSync | bool | | `true` after this stream model returned true in its `InitialSync` method, use this from inside the `Write` method to customize the written data for an initial sync.
