@@ -59,7 +59,7 @@ Provides many methods to write data to a string. This includes methods like `Wri
 | ReadSignedByte | | `number:integer` | Calls `RealBool` to get the byte's sign, and `ReadByte` to read the numerical part.
 | ReadString | | `string` | Reads a string with a length header. This is 2 bytes + 1 byte per character.
 | ReadStringRaw | `number:length` | `string` | Reads the specified amount of characters and returns the constructed string.
-| ReadTerminatedList | `table:list` `function:method` `vararg` | `table:list` | Same as `ReadList` but reading is continued and terminated using bools. Use `ReadList` instead if possible.
+| ReadTerminatedList | `function:method` `vararg` | `table:list` | Same as `ReadList` but reading is continued and terminated using bools. Use `ReadList` instead if possible.
 | ReadTerminatedString | | `string` | Reads a string that is terminated with a null character (0 byte). This is slightly faster and more space efficient than `ReadString` but cannot contain null characters.
 | ReadUInt | `number:bits` | `number:integer` | Reads an unsigned integer with the specified amount of bits.
 | ReadULong | | `number:integer` | Reads a 32-bit unsigned integer.
