@@ -1,0 +1,10 @@
+# ConsoleCommand
+
+## ![shared](https://raw.githubusercontent.com/Cryotheus/pyrition_2/main/.github/WIKI/shared.png) [SignatureTreeSet](https://github.com/Cryotheus/pyrition_2/blob/main/lua/pyrition/console/command.lua#L27-L42)
+
+## ![shared](https://raw.githubusercontent.com/Cryotheus/pyrition_2/main/.github/WIKI/shared.png) [Get](https://github.com/Cryotheus/pyrition_2/blob/main/lua/pyrition/console/command.lua#L17-L21)
+
+## ![shared](https://raw.githubusercontent.com/Cryotheus/pyrition_2/main/.github/WIKI/shared.png) [_InsertIfMatching](https://github.com/Cryotheus/pyrition_2/blob/main/lua/pyrition/console/command.lua#L2-L8)
+
+## ![shared](https://raw.githubusercontent.com/Cryotheus/pyrition_2/main/.github/WIKI/shared.png) [GetSignatures](https://github.com/Cryotheus/pyrition_2/blob/main/lua/pyrition/console/command.lua#L23-L25)
+
