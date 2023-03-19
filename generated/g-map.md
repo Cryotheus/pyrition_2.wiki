@@ -1,5 +1,5 @@
 # 
-
+This page is automatically generated. Generated pages are still in beta and will change drastically as the generator is improved.
 ## ![server](https://raw.githubusercontent.com/Cryotheus/pyrition_2/main/.github/WIKI/server.png) [BuildList](https://github.com/Cryotheus/pyrition_2/blob/main/lua/pyrition/map/server.lua#L17-L28)
 
 ## ![server](https://raw.githubusercontent.com/Cryotheus/pyrition_2/main/.github/WIKI/server.png) [VoteAnnul](https://github.com/Cryotheus/pyrition_2/blob/main/lua/pyrition/map/server.lua#L105-L121)

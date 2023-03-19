@@ -1,5 +1,5 @@
 # NetStream
-
+This page is automatically generated. Generated pages are still in beta and will change drastically as the generator is improved.
 ## ![client](https://raw.githubusercontent.com/Cryotheus/pyrition_2/main/.github/WIKI/client.png) [ModelAdd](https://github.com/Cryotheus/pyrition_2/blob/main/lua/pyrition/net/stream/client.lua#L2-L2)
 
 ## ![client](https://raw.githubusercontent.com/Cryotheus/pyrition_2/main/.github/WIKI/client.png) [Think](https://github.com/Cryotheus/pyrition_2/blob/main/lua/pyrition/net/stream/client.lua#L4-L8)

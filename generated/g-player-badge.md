@@ -1,5 +1,5 @@
 # PlayerBadge
-
+This page is automatically generated. Generated pages are still in beta and will change drastically as the generator is improved.
 ## ![client](https://raw.githubusercontent.com/Cryotheus/pyrition_2/main/.github/WIKI/client.png) [Revoke](https://github.com/Cryotheus/pyrition_2/blob/main/lua/pyrition/player/badge/shared.lua#L182-L191)
 
 ## ![shared](https://raw.githubusercontent.com/Cryotheus/pyrition_2/main/.github/WIKI/shared.png) [GetTable](https://github.com/Cryotheus/pyrition_2/blob/main/lua/pyrition/player/badge/shared.lua#L150-L150)

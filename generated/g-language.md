@@ -1,5 +1,5 @@
 # 
-
+This page is automatically generated. Generated pages are still in beta and will change drastically as the generator is improved.
 ## ![client](https://raw.githubusercontent.com/Cryotheus/pyrition_2/main/.github/WIKI/client.png) [Display](https://github.com/Cryotheus/pyrition_2/blob/main/lua/pyrition/language/client.lua#L5-L15)
 
 ## ![client](https://raw.githubusercontent.com/Cryotheus/pyrition_2/main/.github/WIKI/client.png) [Queue](https://github.com/Cryotheus/pyrition_2/blob/main/lua/pyrition/language/client.lua#L17-L17)
